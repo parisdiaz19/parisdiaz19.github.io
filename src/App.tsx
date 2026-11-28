@@ -20,9 +20,9 @@ export default function App() {
         <Hero />
       </div>
       <div className="wrap">
-        <Skills />
         <Experience />
         <Work />
+        <Skills />
         <Footer />
       </div>
     </div>

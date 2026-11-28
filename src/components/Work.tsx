@@ -1,5 +1,5 @@
-import { caseStudies } from '../content'
-import { CaseMedia } from './CaseMedia'
+import { caseStudies } from "../content";
+import { CaseMedia } from "./CaseMedia";
 
 export function Work() {
   return (
@@ -38,5 +38,5 @@ export function Work() {
         </article>
       ))}
     </section>
-  )
+  );
 }
