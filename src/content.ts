@@ -10,19 +10,21 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/parisdiaz/",
   location: "Hackensack, NJ · NYC",
   copyrightYear: 2026,
+  resume: "../../public/media/Paris_Diaz_Resume_2026.pdf",
 };
 
 export const navLinks = [
-  { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#work" },
+  { label: "Skills and Tools", href: "#skills" },
 ];
 
 export const hero = {
   // The headline is split into three parts so <em> can wrap the emphasised word.
-  headlineBefore: "I make the front end the part nobody has to ",
-  headlineEmphasis: "worry about",
+  headlineBefore: "From sheet music to",
+  headlineEmphasis: "style sheets",
   headlineAfter: ".",
-  sub: "I used to do that with a violin, professionally. These days it's React and TypeScript: five years across agency work and high-traffic consumer products, currently at Nespresso USA, mostly on design systems, motion, and making the accessible path the default one.",
+  sub: "I'm Paris, a frontend engineer with 6+ years of experience building for the web, most recently at Nespresso USA, where I work on the storefront and its design system in React and TypeScript. Before code I trained as a violinist and music teacher, and the habits carried over: practice the hard parts slowly, sweat the timing, and make it look effortless on the day. I care about interfaces that are fast, accessible, and tested, so the people who rely on them never have to think about them.",
   primaryCta: "Get in touch",
   secondaryCta: "See selected work",
 };
@@ -105,22 +107,48 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    kicker: ["Design system", "Platform work"],
-    title: "Design-system core contributions",
-    body: "Ongoing contributor to an internal design system used across every Nespresso US storefront app. Refactored the Typography component to support responsive prop arrays while resolving CSS cascade bugs, and built a discriminated-union color gate that enforces valid palette usage at compile time.",
-    tags: ["TypeScript", "styled-components", "API design", "NX monorepo"],
+    kicker: ["Nespresso USA", "Personalization & conversion"],
+    title: "CrossSell Carousel",
+    body: "Replaced the legacy carousel on the Coffee listing pages with a personalized cross-sell experience. Cards adapt to what they're selling (coffees, accessories, or single-variant machines) and are built entirely from design-system components. Recommendations come from Dynamic Yield API, with a CMS-driven fallback so merchandising can update product placement without a code deployment. Add-to-cart clicks rose 15% after launch.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Design Systems",
+      "Personalization",
+      "CMS integration",
+      "E-commerce UX",
+    ],
+    link: {
+      href: "https://www.nespresso.com/us/en/vertuo-coffee-pods",
+      label: "See it live on the coffee listing page",
+    },
+    media: {
+      src: "media/cross-sell.mp4",
+      poster: "media/cross-sell.png",
+      alt: "Screen recording of the cross-sell carousel on the Nespresso coffee listing page, scrolling through recommended coffees and accessories and adding one to the bag.",
+    },
   },
   {
-    kicker: ["Nespresso USA", "Feature architecture"],
-    title: "Bundle builder",
-    body: "Architected a configurable product-bundle experience: URL-parameter schema with a robust parser, context-driven state design, and a documented architecture that made the feature shareable across markets.",
-    tags: ["Architecture", "React", "URL state"],
-  },
-  {
-    kicker: ["Platform & SEO", "Tooling"],
-    title: "Structured data & developer tooling",
-    body: "Built a JSON-LD structured-data module with shared utilities and dual ESM/UMD builds for legacy integration, plus structured-data hooks used across multiple app types. Separately automated the team's weekly release PRs across five apps with a fault-tolerant shell pipeline.",
-    tags: ["SEO", "Build tooling", "Automation"],
+    kicker: ["Nespresso USA", "Storefront & performance"],
+    title: "Homepage",
+    body: "The forefront of Nespresso USA and the highest-traffic page. I built and maintained its sections on top of the shared design system, composing layouts from responsive Box primitives instead of one-off stylesheets, so merchandising can refresh campaigns without layout regressions. I used Core Web Vitals and bundle analysis to keep the page fast as content changed, added structured data for search, and held every section to WCAG 2.1 AA with full keyboard and screen-reader support.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Design Systems",
+      "Core Web Vitals",
+      "Structured Data",
+      "Accessibility",
+    ],
+    link: {
+      href: "https://www.nespresso.com/us/en/",
+      label: "See it live on the homepage",
+    },
+    media: {
+      src: "media/homepage-showcase.mp4",
+      poster: "media/homepage.png",
+      alt: "Screen recording scrolling through the Nespresso US homepage, from the hero through the product and campaign sections.",
+    },
   },
 ];
 
@@ -170,25 +198,25 @@ export interface Job {
 
 export const jobs: Job[] = [
   {
-    role: "Frontend Software Engineer",
+    role: "Frontend Engineer",
     org: "Nespresso USA (Nestlé) — Digital Commerce Web Development · July 2024 – Present",
     bullets: [
-      "Own frontend delivery across major storefront surfaces: coffee and machine listing pages, homepage, collaboration campaigns, and brand experiences.",
-      "Core contributor to the internal design system powering every US storefront app — typography, color systems, hooks, and shared components.",
-      "Ship motion-rich, accessible product experiences (GSAP animation systems, ARIA-compliant components) in a large NX monorepo.",
-      "Built subscribe-and-save purchase flows, cart integrations, and structured-data systems that directly support revenue and SEO.",
+      "Owned the JavaScript-to-TypeScript migration of the NX monorepo in 2025 and established Jest and React Testing Library as the testing standard; the suite now runs 3,000+ passing tests with 90%+ coverage across shared components, atoms, and hooks.",
+      "Designed and built core design-system components used on every US storefront page, including a Box primitive that accepts any CSS property as a responsive prop, letting developers style at every breakpoint without separate stylesheets, and a compile-time color gate using TypeScript discriminated unions that blocks invalid palette usage before code ships.",
+      "Developed and owned the GSAP Flip-powered Machine Discovery carousel at the center of the Vertuo World campaign and delivered the 2025 Weeknd × Nespresso interactive experience, both viewed by millions of customers.",
+      "Built and launched the cross-sell carousel on the Coffee listing pages, replacing the legacy carousel with personalized product recommendations and a CMS-driven fallback that lets teams update product placement without code deployments, increasing add-to-cart clicks by 15%.",
+      "Improved accessibility of shared components in the monorepo to meet WCAG 2.1 AA, following WAI-ARIA patterns for correct keyboard and screen-reader behavior.",
+      "Ran Optimizely A/B experiments on high-traffic product pages with exposure tracking through Google Tag Manager, including an auto-replenish subscription test on the product card that drove 10% more subscribers; used Core Web Vitals and bundle analysis to guide performance work.",
     ],
   },
   {
     role: "Enterprise Web Developer",
     org: "Scorpion · Remote (Santa Clarita, CA) · Jan 2021 – Jun 2024",
     bullets: [
-      "Spearheaded the development of responsive, functional, and visually appealing websites using modern technologies such as React.js and Next.js.",
-      "Led initiatives to optimize website performance, implementing lazy loading, jQuery removal, JavaScript minification, and stylesheet optimization.",
-      "Achieved a 45% reduction in page load times, reflected in improved Google PageSpeed scores.",
-      "Implemented enhancements for the proprietary CMS and client websites, introducing modern frontend technologies, refining user interfaces, and optimizing workflows.",
-      "Led close collaboration with the Integrations team to guarantee seamless integration of frontend components with various backend services.",
-      "Communicated with designers and marketing managers on website concept, design, and structure to ensure the best results and performance for clients.",
+      "Cut page load times by 45% and raised Google PageSpeed scores through lazy loading, jQuery removal, JavaScript minification, and stylesheet optimization.",
+      "Maintained a portfolio of about 50 responsive client websites, building React and Next.js components in the company's proprietary React-based CMS from client requests, and managed DNS for client domains.",
+      "Partnered with the Integrations team to connect CMS components to SQL-backed services, and turned design and marketing concepts into production sites.",
+      "Wrote weekly SQL queries against client-site databases to extract and deliver customer data to clients.",
     ],
   },
 ];

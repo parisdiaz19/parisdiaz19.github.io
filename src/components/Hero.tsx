@@ -39,7 +39,14 @@ export function Hero() {
       </p>
       <div className="links sr">
         <a className="btn btn-primary" href={`mailto:${site.email}`}>
-          {site.email}
+          Contact Me
+        </a>
+        <a
+          className="btn btn-ghost"
+          download="Paris_Diaz_Resume_2026.pdf"
+          href={site.resume}
+        >
+          Download My Resume
         </a>
         <a className="btn btn-ghost" href={site.github} rel="noopener">
           GitHub
