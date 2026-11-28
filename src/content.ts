@@ -24,7 +24,7 @@ export const hero = {
   headlineBefore: "From sheet music to",
   headlineEmphasis: "style sheets",
   headlineAfter: ".",
-  sub: "I'm Paris, a frontend engineer with 6+ years of experience building for the web, most recently at Nespresso USA, where I work on the storefront and its design system in React and TypeScript. Before code I trained as a violinist and music teacher, and the habits carried over: practice the hard parts slowly, sweat the timing, and make it look effortless on the day. I care about interfaces that are fast, accessible, and tested, so the people who rely on them never have to think about them.",
+  sub: "I'm Paris, a frontend engineer with nearly 6 years of experience building for the web, most recently at Nespresso USA, where I work on the storefront and its design system in React and TypeScript. Before code I trained as a violinist and music teacher in the public school system.",
   primaryCta: "Get in touch",
   secondaryCta: "See selected work",
 };
