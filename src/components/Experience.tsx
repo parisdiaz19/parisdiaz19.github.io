@@ -1,4 +1,4 @@
-import { jobs } from '../content'
+import { jobs, site } from '../content'
 
 export function Experience() {
   return (
@@ -15,6 +15,9 @@ export function Experience() {
           </ul>
         </div>
       ))}
+      <a className="case-link sr" href={import.meta.env.BASE_URL + site.resume}>
+        Full experience in my resume
+      </a>
     </section>
   )
 }

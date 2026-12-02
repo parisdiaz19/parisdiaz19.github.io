@@ -32,10 +32,13 @@ export function useSiteMotion(scope: RefObject<HTMLElement | null>) {
 
     const ctx = gsap.context(() => {
       // --- Hero: word-level reveal, then the supporting copy ---
-      gsap
-        .timeline({ defaults: { ease: 'expo.out' } })
-        .from('#headline .word > span', { yPercent: 110, duration: 0.9, stagger: 0.045 })
-        .from('[data-hero]', { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.45')
+      // (home page only)
+      if (root.querySelector('#headline')) {
+        gsap
+          .timeline({ defaults: { ease: 'expo.out' } })
+          .from('#headline .word > span', { yPercent: 110, duration: 0.9, stagger: 0.045 })
+          .from('[data-hero]', { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.45')
+      }
 
       // --- Scroll progress bar ---
       gsap.to('.progress', {
@@ -56,7 +59,9 @@ export function useSiteMotion(scope: RefObject<HTMLElement | null>) {
       })
 
       // --- Skills marquee (items are rendered twice for a seamless loop) ---
-      gsap.to('.marquee-track', { xPercent: -50, ease: 'none', duration: 28, repeat: -1 })
+      if (root.querySelector('.marquee-track')) {
+        gsap.to('.marquee-track', { xPercent: -50, ease: 'none', duration: 28, repeat: -1 })
+      }
 
       // --- Magnetic buttons (desktop pointer only) ---
       if (window.matchMedia('(pointer: fine)').matches) {
