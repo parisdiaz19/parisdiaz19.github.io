@@ -44,7 +44,7 @@ export function Hero() {
         <a
           className="btn btn-ghost"
           download="Paris_Diaz_Resume_2026.pdf"
-          href={site.resume}
+          href={import.meta.env.BASE_URL + site.resume}
         >
           Download My Resume
         </a>
