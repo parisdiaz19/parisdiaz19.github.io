@@ -15,9 +15,9 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
-  { label: "Skills and Tools", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
 ];
 
 export const hero = {
@@ -49,10 +49,19 @@ export interface CaseStudy {
   /** Two lines shown in the left column, e.g. client and discipline. */
   kicker: [string, string];
   title: string;
+  /** One line for the project card and link previews. */
+  summary: string;
+  /** Headline outcome, when there is a measured one. */
+  result?: string;
+  /** Shown larger, at the top of the work section. */
+  featured?: boolean;
+  /** 1200x630 still for the card and link previews, relative to public/. */
+  thumb: string;
+  thumbAlt: string;
   body: string;
   tags: string[];
-  /** Public page where the work can be seen in production. */
-  link?: { href: string; label: string };
+  /** Public pages where the work, or its code, can be seen. */
+  links: { href: string; label: string }[];
   /** Short muted looping clip shown under the write-up. Files live in public/media. */
   media?: CaseStudyMedia;
 }
@@ -68,9 +77,43 @@ export interface CaseStudyMedia {
 
 export const caseStudies: CaseStudy[] = [
   {
+    kicker: ["Nestlé Nespresso SA", "Personalization & conversion"],
+    id: "cross-sell",
+    title: "CrossSell Carousel",
+    summary: "Personalized machine and accessory recommendations on the coffee listing pages.",
+    result: "+15% add-to-cart clicks",
+    featured: true,
+    thumb: "media/thumbs/cross-sell.jpg",
+    thumbAlt: "The cross-sell carousel on the Nespresso coffee listing page",
+    body: "Replaced the legacy carousel on the Coffee listing pages with a personalized cross-sell experience. Cards adapt to what they're selling (coffees, accessories, or single-variant machines) and are built entirely from design-system components. Recommendations come from Dynamic Yield API, with a CMS-driven fallback so merchandising can update product placement without a code deployment. Add-to-cart clicks rose 15% after launch.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Design Systems",
+      "Personalization",
+      "CMS integration",
+      "E-commerce UX",
+    ],
+    links: [
+      {
+        href: "https://www.nespresso.com/us/en/vertuo-coffee-pods",
+        label: "See it live on the coffee listing page",
+      },
+    ],
+    media: {
+      src: "media/cross-sell.mp4",
+      poster: "media/cross-sell.png",
+      alt: "Screen recording of the cross-sell carousel on the Nespresso coffee listing page, scrolling through recommended coffees and accessories and adding one to the bag.",
+    },
+  },
+  {
     kicker: ["Nestlé Nespresso SA", "Motion & interaction"],
     id: "vertuo-world",
     title: "Vertuo World",
+    summary: "A carousel of machine cards that morph into a fullscreen detail view with GSAP Flip.",
+    featured: true,
+    thumb: "media/thumbs/vertuo-world.jpg",
+    thumbAlt: "The Machine Discovery carousel in Vertuo World",
     body: "Nespresso's immersive showcase for the Vertuo system. I built its centerpiece, the Machine Discovery carousel: a winged carousel of compact machine cards where any slide morphs into a fullscreen detail view using GSAP Flip, shipped with a custom Safari scroll-restoration fix and full keyboard support. I also assisted with the Hero and collaboration section of the page.",
     tags: [
       "React",
@@ -79,10 +122,12 @@ export const caseStudies: CaseStudy[] = [
       "Design Architecture",
       "Accessibility",
     ],
-    link: {
-      href: "https://www.nespresso.com/us/en/explore-vertuo-technology",
-      label: "See it live on nespresso.com",
-    },
+    links: [
+      {
+        href: "https://www.nespresso.com/us/en/explore-vertuo-technology",
+        label: "See it live on nespresso.com",
+      },
+    ],
     media: {
       src: "media/vertuo-world.mp4",
       poster: "media/vertuo-world.jpg",
@@ -93,6 +138,9 @@ export const caseStudies: CaseStudy[] = [
     kicker: ["Nestlé Nespresso SA", "Product architecture"],
     id: "quickview-tray",
     title: "QuickView Tray System",
+    summary: "Lets shoppers configure a machine without leaving the listing page.",
+    thumb: "media/thumbs/quickview-tray.jpg",
+    thumbAlt: "The QuickView tray on the Nespresso machine listing page",
     body: "Built a provider-driven quick-view tray that lets shoppers configure products — colors, images, accessories — without leaving the listing page. Context-based architecture with composable sub-components that other teams extended without touching core logic.",
     tags: [
       "React",
@@ -101,10 +149,12 @@ export const caseStudies: CaseStudy[] = [
       "Compound components",
       "E-commerce UX",
     ],
-    link: {
-      href: "https://www.nespresso.com/us/en/vertuo-coffee-machines",
-      label: "See it live on the machine listing page",
-    },
+    links: [
+      {
+        href: "https://www.nespresso.com/us/en/vertuo-coffee-machines",
+        label: "See it live on the machine listing page",
+      },
+    ],
     media: {
       src: "media/machine-listing-page.mp4",
       poster: "media/machine-listing-page.jpg",
@@ -112,32 +162,12 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    kicker: ["Nestlé Nespresso SA", "Personalization & conversion"],
-    id: "cross-sell",
-    title: "CrossSell Carousel",
-    body: "Replaced the legacy carousel on the Coffee listing pages with a personalized cross-sell experience. Cards adapt to what they're selling (coffees, accessories, or single-variant machines) and are built entirely from design-system components. Recommendations come from Dynamic Yield API, with a CMS-driven fallback so merchandising can update product placement without a code deployment. Add-to-cart clicks rose 15% after launch.",
-    tags: [
-      "React",
-      "TypeScript",
-      "Design Systems",
-      "Personalization",
-      "CMS integration",
-      "E-commerce UX",
-    ],
-    link: {
-      href: "https://www.nespresso.com/us/en/vertuo-coffee-pods",
-      label: "See it live on the coffee listing page",
-    },
-    media: {
-      src: "media/cross-sell.mp4",
-      poster: "media/cross-sell.png",
-      alt: "Screen recording of the cross-sell carousel on the Nespresso coffee listing page, scrolling through recommended coffees and accessories and adding one to the bag.",
-    },
-  },
-  {
     kicker: ["Nestlé Nespresso SA", "Storefront & performance"],
     id: "homepage",
     title: "Homepage",
+    summary: "Accessible, fast sections for the US storefront's highest-traffic page.",
+    thumb: "media/thumbs/homepage.jpg",
+    thumbAlt: "The Nespresso US homepage",
     body: "The forefront of the Nespresso US storefront and its highest-traffic page. I built and maintained its sections on top of the shared design system, composing layouts from responsive Box primitives instead of one-off stylesheets, so merchandising can refresh campaigns without layout regressions. I used Core Web Vitals and bundle analysis to keep the page fast as content changed, added structured data for search, and held every section to WCAG 2.1 AA with full keyboard and screen-reader support.",
     tags: [
       "React",
@@ -147,15 +177,35 @@ export const caseStudies: CaseStudy[] = [
       "Structured Data",
       "Accessibility",
     ],
-    link: {
-      href: "https://www.nespresso.com/us/en/",
-      label: "See it live on the homepage",
-    },
+    links: [
+      {
+        href: "https://www.nespresso.com/us/en/",
+        label: "See it live on the homepage",
+      },
+    ],
     media: {
       src: "media/homepage-showcase.mp4",
       poster: "media/homepage.png",
       alt: "Screen recording scrolling through the Nespresso US homepage, from the hero through the product and campaign sections.",
     },
+  },
+  {
+    kicker: ["Personal project", "Full-stack web app"],
+    id: "osrs-tracker",
+    title: "OSRS Ironman Tracker",
+    summary:
+      "Looks up Old School RuneScape players and shows skills and level progress.",
+    thumb: "media/thumbs/osrs-tracker.jpg",
+    thumbAlt: "A player's skills in the OSRS Ironman Tracker",
+    body: "A Next.js app that looks up Old School RuneScape players from the game's live hiscores. It checks the ironman leaderboards in parallel and compares XP to work out a player's current account mode, then shows their skills and progress to the next level. Lookups are cached for five minutes, results stream in with Suspense, and player snapshots are saved to Postgres after the response is sent. This is an unofficial fan project and is not affiliated with Jagex.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind", "Postgres", "Drizzle"],
+    links: [
+      { href: "https://osrs-account-tracker.vercel.app/", label: "Live demo" },
+      {
+        href: "https://github.com/parisdiaz19/osrs-account-tracker",
+        label: "Code on GitHub",
+      },
+    ],
   },
 ];
 
@@ -213,11 +263,6 @@ export const jobs: Job[] = [
       "Built a personalized cross-sell carousel showcasing machines and accessories on Coffee product listing pages (PLPs), increasing add-to-cart clicks by 15%; added a CMS fallback for no-deploy updates.",
       "Built the shared product card customers use to shop across all PLPs, plus design-system components with compile-time palette checks using TypeScript discriminated unions.",
       "Ran Optimizely A/B tests and compared results with conversion tracking in Google Tag Manager, including an auto-replenish product-card test that drove 10% more subscribers.",
-      "Developed and owned the GSAP Flip Machine Discovery carousel for Vertuo World and delivered the 2025 Weeknd × Nespresso interactive experience, both viewed by millions of customers.",
-      "Contributed to server-side rendering (SSR) of storefront pages, helping reduce load time by 40%, render content faster, and improve SEO results.",
-      "Contributed to the JavaScript-to-TypeScript migration of the React monorepo and helped introduce automated testing to a codebase with no tests; suite now runs 3,000+ Jest and React Testing Library tests with 90%+ coverage across shared components, atoms, and hooks.",
-      "Partnered with UI/UX designers to refine Figma designs and turn them into production pages, including the homepage and the coffee, machine, and accessories PLPs.",
-      "Improved shared components to meet WCAG 2.1 AA, with WAI-ARIA keyboard and screen-reader support.",
     ],
   },
   {
@@ -226,7 +271,6 @@ export const jobs: Job[] = [
     bullets: [
       "Cut load times by 45% across client pages (Google PageSpeed) through lazy loading, jQuery removal, JavaScript minification, and stylesheet optimization, contributing to 15% more leads and contact form submissions.",
       "Maintained about 50 responsive client websites, building React and Next.js components in a proprietary React-based CMS and using them to build out client pages.",
-      "Partnered with the Integrations team to connect CMS components to SQL-backed services, using an in-house language to fetch SQL data and render it in JSX.",
     ],
   },
 ];

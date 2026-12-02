@@ -16,6 +16,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 body {
   background: var(--paper);
@@ -63,11 +64,19 @@ button:focus-visible {
 }
 
 /* ---------- Nav ---------- */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 28px 0;
+  gap: 16px;
+  padding: 18px 0;
 }
 .wordmark {
   font-family: "Archivo", sans-serif;
@@ -182,7 +191,6 @@ header.hero {
   border-color: var(--ink);
   background: var(--paper-raise);
 }
-.
 /* ---------- Section scaffolding ---------- */
 section {
   padding: 2rem 0;
@@ -197,50 +205,73 @@ h2 {
 }
 
 /* ---------- Work ---------- */
-.case {
+.cards {
   display: grid;
-  grid-template-columns: 200px 1fr;
   gap: 24px;
-  padding: 34px 0;
-  position: relative;
 }
-.case + .case {
-  border-top: 1px solid var(--rule);
+.cards-featured {
+  grid-template-columns: repeat(2, 1fr);
 }
-.case::before {
-  content: "";
-  position: absolute;
-  left: -24px;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
+.cards-more {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper-raise);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 160ms ease;
+}
+.card:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.card-thumb {
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+.card-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.case:hover::before {
-  transform: scaleY(1);
+.card:hover .card-thumb img {
+  transform: scale(1.03);
 }
-.case .kicker {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  line-height: 1.5;
+.card-body {
+  padding: 18px 20px 20px;
 }
-.case h3 {
+.card h3 {
   font-family: "Archivo", sans-serif;
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   letter-spacing: -0.015em;
-  margin-bottom: 10px;
+  margin: 4px 0 6px;
 }
-.case p {
+.cards-featured h3 {
+  font-size: 1.3rem;
+}
+.card p {
+  font-size: 15px;
   color: var(--ink-soft);
-  max-width: 62ch;
 }
-.case .tags {
-  margin-top: 14px;
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.card .card-result,
+.card-result {
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+.tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -254,26 +285,72 @@ h2 {
   padding: 3px 10px;
   border-radius: 999px;
 }
-
-.case .case-media {
-  margin: 20px 0 4px;
-  max-width: 560px;
+.case-media {
   border: 1px solid var(--rule);
   border-radius: 8px;
   overflow: hidden;
   background: var(--paper-raise);
 }
-.case .case-media video {
+.case-media video,
+.case-media img {
   display: block;
   width: 100%;
   height: auto;
 }
-.case .case-link {
+.case-link {
   display: inline-block;
-  margin-top: 18px;
   font-size: 14px;
   font-weight: 600;
   color: var(--accent);
+}
+#experience > .case-link {
+  margin-top: 28px;
+}
+
+/* ---------- Project page ---------- */
+.project {
+  padding: 36px 0 24px;
+}
+.project > .kicker {
+  margin-top: 28px;
+}
+.project h1 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.project .case-media {
+  margin: 28px 0;
+}
+.project-body {
+  font-size: 17px;
+  color: var(--ink-soft);
+  max-width: 65ch;
+}
+.project .tags {
+  margin-top: 22px;
+}
+.project-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.project-next {
+  display: block;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.project-next span {
+  display: block;
+  font: 500 14px "Inter", system-ui, sans-serif;
+  color: var(--ink-soft);
 }
 
 /* ---------- Skills marquee ---------- */
@@ -374,13 +451,18 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .case {
+  .cards-featured,
+  .cards-more {
     grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 26px 0;
   }
-  .case::before {
-    left: -16px;
+  .wrap {
+    padding: 0 1.25rem;
+  }
+  nav ul {
+    gap: 16px;
+  }
+  nav ul a {
+    font-size: 14px;
   }
   header.hero {
     padding: 52px 0 68px;
@@ -400,8 +482,12 @@ footer {
     opacity: 1;
     transform: none;
   }
-  .case::before {
+  .card,
+  .card-thumb img {
     transition: none;
+  }
+  .card:hover .card-thumb img {
+    transform: none;
   }
 }
 

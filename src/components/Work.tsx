@@ -1,53 +1,44 @@
-import { useEffect } from "react";
-import { caseStudies } from "../content";
-import { CaseMedia } from "./CaseMedia";
+import { caseStudies, type CaseStudy } from "../content";
+import { projectPath } from "../route";
+
+function ProjectCard({ study }: { study: CaseStudy }) {
+  return (
+    <a className="card sr" id={study.id} href={projectPath(study.id)}>
+      <div className="card-thumb">
+        <img
+          src={import.meta.env.BASE_URL + study.thumb}
+          alt=""
+          width={1200}
+          height={630}
+        />
+      </div>
+      <div className="card-body">
+        <div className="kicker">{study.kicker[0]}</div>
+        <h3>{study.title}</h3>
+        <p>{study.summary}</p>
+        {study.result && <p className="card-result">{study.result}</p>}
+      </div>
+    </a>
+  );
+}
 
 export function Work() {
-  // The page is rendered client-side, so a project linked by fragment may not
-  // exist yet when the browser first tries to scroll to it.
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (caseStudies.some((study) => study.id === id)) {
-      // Instant, so arriving at a project doesn't scroll through the whole page.
-      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-    }
-  }, []);
+  const featured = caseStudies.filter((study) => study.featured);
+  const more = caseStudies.filter((study) => !study.featured);
 
   return (
     <section id="work">
       <h2 className="sr">Selected work</h2>
-
-      {caseStudies.map((study) => (
-        <article className="case sr" id={study.id} key={study.id}>
-          <div className="kicker">
-            {study.kicker[0]}
-            <br />
-            {study.kicker[1]}
-          </div>
-          <div>
-            <h3>{study.title}</h3>
-            <p>{study.body}</p>
-            {study.media && <CaseMedia media={study.media} />}
-            <div className="tags">
-              {study.tags.map((tag) => (
-                <span className="tag" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-            {study.link && (
-              <a
-                className="case-link"
-                href={study.link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {study.link.label} ↗
-              </a>
-            )}
-          </div>
-        </article>
-      ))}
+      <div className="cards cards-featured">
+        {featured.map((study) => (
+          <ProjectCard study={study} key={study.id} />
+        ))}
+      </div>
+      <div className="cards cards-more">
+        {more.map((study) => (
+          <ProjectCard study={study} key={study.id} />
+        ))}
+      </div>
     </section>
   );
 }

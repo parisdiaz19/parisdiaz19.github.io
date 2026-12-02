@@ -38,8 +38,8 @@ export function Hero() {
         {site.location}
       </p>
       <div className="links sr">
-        <a className="btn btn-primary" href={`mailto:${site.email}`}>
-          Contact Me
+        <a className="btn btn-primary" href="#work">
+          View My Work
         </a>
         <a
           className="btn btn-ghost"
@@ -47,6 +47,9 @@ export function Hero() {
           href={import.meta.env.BASE_URL + site.resume}
         >
           Download My Resume
+        </a>
+        <a className="btn btn-ghost" href={`mailto:${site.email}`}>
+          Contact Me
         </a>
         <a className="btn btn-ghost" href={site.github} rel="noopener">
           GitHub
